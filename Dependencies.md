@@ -1,3 +1,5 @@
+The dependencies for this tool are:
+
 * python3.x
 * pip3
 * Docker
