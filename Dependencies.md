@@ -1,5 +1,3 @@
-# Dependencies
-
 * python3.x
 * pip3
 * Docker
