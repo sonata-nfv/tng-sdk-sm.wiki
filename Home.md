@@ -1,15 +1,10 @@
 <p align="center"><img src="https://github.com/sonata-nfv/tng-api-gtw/wiki/images/sonata-5gtango-logo-500px.png" /></p>
 
-Welcome to the `tng-sdk-sm` documentation wiki. This component is used to create and test Service Specific Managers (SSM) and Function Specific Managers (FSM) for 5GTANGO network services. These managers are processes, packaged as Docker containers, that customize either the NFVO or the VNFM of the MANO Framework embedded in the 5GTANGO Service Platform. This customization capability increases the control that NS and VNF developers have over the operational runtime of their product.
+Welcome to the `tng-sdk-sm` documentation wiki. This repository contains the `tng-sdk-sm` component that is part of the European H2020 project [5GTANGO](http://www.5gtango.eu) NFV SDK. The component is responsible to create and test [5GTANGO specific managers](https://github.com/sonata-nfv/son-mano-framework/wiki/Service-and-Function-Specific-Managers). These specific managers are a concept introduced by the [5GTANGO MANO Framework](https://github.com/sonata-nfv/son-mano-framework). A specific manager is associated to a single network service (service specific manager (SSM)) or VNF (function specific manager (FSM)), and contains instructions which customise the MANO Framework behaviour when dealing with this network service or VNF. These instructions are defined as code, and need to be formatted in accordance with the MANO Framework API. A specific manager needs to consume the MANO Framework RabbitMQ message bus, as it is used for all MANO communications. Furthermore, since all MANO Framework components are Docker containers, a specific manager also needs to be packaged as a Docker container. `tng-sdk-sm` was developed to assist the network service and VNF developers in satisfying all these requirements.
 
-To aid the developer in building these specific managers, we created a CLI tool `tng-sm`. Developers can use this tool to:
-
-* Create an SSM or FSM template. The template is python based and provides the framework any SSM or FSM require to interact with the MANO Framework. At this point, it is up to the developer to fill out the empty routines which will customize the MANO Framework behaviour.
-* Generate payloads to test FSMs. The tool can be used to mock payloads as the FSM will be receiving them from the MANO Framework at runtime.
-* Test SSMs and FSMs. The tool enables the developer to execute their SSM or FSM locally and standalone, without a 5GTANGO SP or MANO Framework involved. This ensures a short cycle to develop SSMs and FSMs into a stable component, without requiring interaction with an operational SP. To emulate actual MANO Framework interaction, the tool allows mocked MANO Framework inputs (either generated with the tool or custom made) for execution commands.
+It is advised to read the entire [5GTANGO specific managers](https://github.com/sonata-nfv/son-mano-framework/wiki/Service-and-Function-Specific-Managers) documentation before continuing with this tool. It will provide the reader with a clear understanding of why we use specific managers and how they work.
 
 # Content
-* [Dependencies](Dependencies)
 * [Installation](Installation)
 * [Usage](Usage)
 * [Example](Example)  
