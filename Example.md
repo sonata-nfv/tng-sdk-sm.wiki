@@ -1,45 +1,57 @@
-# Example
+To create an FSM, run
 
-To create a new FSM, run
+```
+tng-sm new -t fsm -n demo
+```
 
-	tng-sm new --type fsm foo
+This will create `demo-fsm` folder. Now, alter the `demo-fsm/demo/demo.py` file. 
 
-This creates the directory `foo-fsm`. The actual FSM code needs to be added at `/foo-fsm/foo/foo.py`.
-The `start_event` of an FSM is executed just after VNF instantiation. At this stage, it is often
-required to SSH into the VNF and perform some config. An example of a `start_event` method could be
-
-	
+```
     def start_event(self, content):
-	    """
-	    This method handles a start event.
-	    """
-	    # Extract the mgmt ip of the VNF from the VNFR
-	    vnfc = content['vnfr']['virtual_deployment_units'][0]['vnfc_instance'][0]
-	    mgmt_ip = vnfc['connection_points'][0]['interface']['address']
-	    # Initiate SSH connection with the VM
-	    ssh_client = Client(mgmt_ip,username='foo',password='bar')
-	    # Execute command on remote
-	    ssh_client.sendCommand("mkdir foo")
-	    # Dummy content
-	    response = {'status': 'completed'}
-	    return response
-	
+        """
+        This method handles a start event.
+        """
 
-To test this `start_event` method, the `content` input parameter is required as if the FSM will receive it
-at runtime. It can be generated based on the VNFD of the VNF with
+        print(content['vnfd']['name'])
+        print(content['vnfr']['name'])
 
-	tng-sm generate --type vnfr --descriptor foobar.yml output.yml
+        response = {'status': 'COMPLETED'}
+        return response
+```
 
-`/examples/generated/output.yml` was generated based on the descriptor at `/examples/vnfd/foobar.yml`. Some fields in the generated file 
-need to be extended with runtime information of the VM that will be used to test the FSM. These fields are 
-marked as `< ... >`.
+Generate a VNFR based on your VNFD:
 
-Next, the `start_event` method can be tested by running
+```
+tng-sm generate -f demo_vnfd.yaml
+```
 
-	tng-sm execute --event start --payload output.yml foo-fsm
+Merge your VNFD and VNFR together in a single yaml file, in accordance with the input for an FSM `start_event`
 
-The CLI will return the output of the event.
+```
+---
+vnfd: <vnfd dictionary>
+vnfr: <vnfr dictionary>
+```
+Execute the `start_event` of your FSM
 
-To delete this FSM, use
+```
+tng-sm execute -s demo-fsm -e start -p payload.yaml
+```
 
-	tng-sm delete foo-fsm
+Which should give you the following output, which you can now analyse to evaluate whether the test was successful or not
+
+```
+#######output from test event#######
+INFO:son-sm-base:Starting specific manager with name: demo
+INFO:son-sm-base:Starting specific manager with sfuuid: 
+cnf1-no-sm
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.5/dist-packages/tngsdksm-0.1-py3.5.egg/tngsdksm/execute.py", line 128, in _execute_sm
+    met(payload)
+  File "demo-fsm/demo/demo.py", line 139, in start_event
+    print(content['vnfr']['name'])
+KeyError: 'name'
+####################################
+```
+In this case, the test is not successful, because the VNFR has no field `name`.
+
