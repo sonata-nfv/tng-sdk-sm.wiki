@@ -56,7 +56,19 @@ The `base` folder contains all abstractions required for the specific manager to
 
 # Subcommand generate
 
+The `generate` subcommand can be used to create (part of) the payloads that will serve as input when testing the various events. For example, when testing the `start_event` of an FSM, the input requires a VNFD and a VNFR. Since VNFRs are runtime objects, they are typically not readily available. The `generate` subcommand can be used to generate both VNFRs and NSR as follows
 
+```
+usage: tng-sm generate [-h] -f FILE
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -f FILE, --file FILE  Provide a file that serves as input for generated
+                        files. Should be either a yaml file with a vnfd, or a
+                        .tgo package.
+```
+
+If the provided file is a VNFD, the tool will generate a VNFR. If the provided file is a `.tgo` package, the tool will generate a folder that contains a VNFR for each VNFD, and one NSR. The generated files still need some customisation (e.g. networking details of the VNFs).
 
 # subcommand execute
 
@@ -78,7 +90,7 @@ optional arguments:
                         Specific manager subject to the test.
 ```
 
-To test one of the `events`, you need to provide the specific manager, the event name and the payload that serves as input for the event. This payload needs to be a yaml file, and should be formatted in accordance with the MANO Framework API (if not, you are not testing against the correct format). How these payloads should be formatted can be found in the [MANO Framework API documentation](https://github.com/sonata-nfv/son-mano-framework/wiki/Service-and-Function-Specific-Managers), and the [examples](https://github.com/sonata-nfv/tng-sdk-sm/tree/master/src/tngsdksm/examples/payloads) folder contains an example for each of the events. Customize the payloads were needed (e.g. if you want to test a FSM `start_event` that sets up an ssh connection with a VNF, you need to spin up the VNF and add its networking details to the vnfr that is part of the input payload of the `start_event`).
+To test one of the `events`, you need to provide the specific manager, the event name and the payload that serves as input for the event. This payload needs to be a yaml file, and should be formatted in accordance with the MANO Framework API (if not, you are not testing against the correct format). How these payloads should be formatted can be found in the [MANO Framework API documentation](https://github.com/sonata-nfv/son-mano-framework/wiki/Service-and-Function-Specific-Managers), and the [examples](https://github.com/sonata-nfv/tng-sdk-sm/tree/master/src/tngsdksm/examples/payloads) folder contains an example for each of the events. Customize the payloads were needed (e.g. if you want to test a FSM `start_event` that sets up an ssh connection with a VNF, you need to spin up the VNF and add its networking details to the VNFR that is part of the input payload of the `start_event`).
 
 # Afterwards
 
