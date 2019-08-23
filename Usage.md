@@ -42,14 +42,14 @@ This command will create a new directory with the name `<name>-<type>`, which co
 │   │   README.md
 │   │   setup.py
 │   └───smbase
-│   │   │   smbase.py
-│   │   │   messaging.py
-│   │   │   __init__.py
+│       │   smbase.py
+│       │   messaging.py
+│       │   __init__.py
 └───<name>
-│   │   <name>.py
-│   │   ssh.py
-│   │   __init__.py
-│   │   __main__.py
+    │   <name>.py
+    │   ssh.py
+    │   __init__.py
+    │   __main__.py
 ```
 
 # Subcommand generate
